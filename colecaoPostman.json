@@ -1,0 +1,271 @@
+{
+  "info": {
+    "_postman_id": "b7f72f9d-4f40-4b31-95de-a8d7f75bf1b2",
+    "name": "colecaoPostman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST /cart/add",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product\": {\n    \"id\": 1,\n    \"name\": \"Mouse Gamer\",\n    \"price\": 150\n  },\n  \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/cart/add",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cart",
+            "add"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status deve ser 200, 404 ou 422\", function () {",
+              "  pm.expect([200, 404, 422]).to.include(pm.response.code);",
+              "});",
+              "",
+              "pm.test(\"Retorno deve ser JSON\", function () {",
+              "  pm.response.to.be.json;",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "if (pm.response.code === 200) {",
+              "  pm.test(\"Schema CartItem (sucesso)\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"product\");",
+              "    pm.expect(body).to.have.property(\"quantity\");",
+              "",
+              "    pm.expect(body.product).to.be.an(\"object\");",
+              "    pm.expect(body.product).to.have.property(\"id\");",
+              "    pm.expect(body.product).to.have.property(\"name\");",
+              "    pm.expect(body.product).to.have.property(\"price\");",
+              "",
+              "    pm.expect(body.product.id).to.be.a(\"number\");",
+              "    pm.expect(body.product.name).to.be.a(\"string\");",
+              "    pm.expect(body.product.price).to.be.a(\"number\");",
+              "    pm.expect(body.quantity).to.be.a(\"number\");",
+              "  });",
+              "}",
+              "",
+              "if (pm.response.code === 404) {",
+              "  pm.test(\"Erro 404 com schema esperado\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"detail\");",
+              "    pm.expect(body.detail).to.be.a(\"string\");",
+              "  });",
+              "}",
+              "",
+              "if (pm.response.code === 422) {",
+              "  pm.test(\"Erro 422 com schema HTTPValidationError\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"detail\");",
+              "    pm.expect(body.detail).to.be.an(\"array\");",
+              "    pm.expect(body.detail.length).to.be.greaterThan(0);",
+              "",
+              "    body.detail.forEach((err) => {",
+              "      pm.expect(err).to.be.an(\"object\");",
+              "      pm.expect(err).to.have.property(\"loc\");",
+              "      pm.expect(err).to.have.property(\"msg\");",
+              "      pm.expect(err).to.have.property(\"type\");",
+              "      pm.expect(err.loc).to.be.an(\"array\");",
+              "      pm.expect(err.msg).to.be.a(\"string\");",
+              "      pm.expect(err.type).to.be.a(\"string\");",
+              "    });",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /cart",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cart",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cart"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status deve ser 200, 404 ou 422\", function () {",
+              "  pm.expect([200, 404, 422]).to.include(pm.response.code);",
+              "});",
+              "",
+              "pm.test(\"Retorno deve ser JSON\", function () {",
+              "  pm.response.to.be.json;",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "if (pm.response.code === 200) {",
+              "  pm.test(\"Schema do carrinho\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"items\");",
+              "    pm.expect(body).to.have.property(\"subtotal\");",
+              "    pm.expect(body).to.have.property(\"total_with_discount\");",
+              "",
+              "    pm.expect(body.items).to.be.an(\"array\");",
+              "    pm.expect(body.subtotal).to.be.a(\"number\");",
+              "    pm.expect(body.total_with_discount).to.be.a(\"number\");",
+              "",
+              "    body.items.forEach((item) => {",
+              "      pm.expect(item).to.be.an(\"object\");",
+              "      pm.expect(item).to.have.property(\"product\");",
+              "      pm.expect(item).to.have.property(\"quantity\");",
+              "      pm.expect(item.product).to.be.an(\"object\");",
+              "      pm.expect(item.product).to.have.property(\"id\");",
+              "      pm.expect(item.product).to.have.property(\"name\");",
+              "      pm.expect(item.product).to.have.property(\"price\");",
+              "      pm.expect(item.product.id).to.be.a(\"number\");",
+              "      pm.expect(item.product.name).to.be.a(\"string\");",
+              "      pm.expect(item.product.price).to.be.a(\"number\");",
+              "      pm.expect(item.quantity).to.be.a(\"number\");",
+              "    });",
+              "  });",
+              "}",
+              "",
+              "if (pm.response.code === 404) {",
+              "  pm.test(\"Erro 404 com schema esperado\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"detail\");",
+              "    pm.expect(body.detail).to.be.a(\"string\");",
+              "  });",
+              "}",
+              "",
+              "if (pm.response.code === 422) {",
+              "  pm.test(\"Erro 422 com schema HTTPValidationError\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"detail\");",
+              "    pm.expect(body.detail).to.be.an(\"array\");",
+              "    pm.expect(body.detail.length).to.be.greaterThan(0);",
+              "    body.detail.forEach((err) => {",
+              "      pm.expect(err).to.have.property(\"loc\");",
+              "      pm.expect(err).to.have.property(\"msg\");",
+              "      pm.expect(err).to.have.property(\"type\");",
+              "      pm.expect(err.loc).to.be.an(\"array\");",
+              "      pm.expect(err.msg).to.be.a(\"string\");",
+              "      pm.expect(err.type).to.be.a(\"string\");",
+              "    });",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"is_vip\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/checkout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "checkout"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status deve ser 200, 400, 404 ou 422\", function () {",
+              "  pm.expect([200, 400, 404, 422]).to.include(pm.response.code);",
+              "});",
+              "",
+              "pm.test(\"Retorno deve ser JSON\", function () {",
+              "  pm.response.to.be.json;",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "if (pm.response.code === 200) {",
+              "  pm.test(\"Schema de sucesso do checkout\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"status\");",
+              "    pm.expect(body).to.have.property(\"details\");",
+              "    pm.expect(body.status).to.be.a(\"string\");",
+              "    pm.expect(body.details).to.be.an(\"object\");",
+              "  });",
+              "}",
+              "",
+              "if ([400, 404].includes(pm.response.code)) {",
+              "  pm.test(\"Erro 400/404 com schema esperado\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"detail\");",
+              "    pm.expect(body.detail).to.be.a(\"string\");",
+              "  });",
+              "}",
+              "",
+              "if (pm.response.code === 422) {",
+              "  pm.test(\"Erro 422 com schema HTTPValidationError\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"detail\");",
+              "    pm.expect(body.detail).to.be.an(\"array\");",
+              "    pm.expect(body.detail.length).to.be.greaterThan(0);",
+              "    body.detail.forEach((err) => {",
+              "      pm.expect(err).to.have.property(\"loc\");",
+              "      pm.expect(err).to.have.property(\"msg\");",
+              "      pm.expect(err).to.have.property(\"type\");",
+              "      pm.expect(err.loc).to.be.an(\"array\");",
+              "      pm.expect(err.msg).to.be.a(\"string\");",
+              "      pm.expect(err.type).to.be.a(\"string\");",
+              "    });",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}

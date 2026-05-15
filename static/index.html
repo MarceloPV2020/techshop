@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -14,28 +14,28 @@
 </head>
 <body>
 
-    <h1>TechShop - Simulação de Frontend</h1>
+    <h1>TechShop - SimulaÃ§Ã£o de Frontend</h1>
 
     <h2>Produtos</h2>
-    <button onclick="addToCart(1, 'Mouse Gamer', 150.00)">Adicionar Mouse Gamer (R$ 150,00)</button>
-    <button onclick="addToCart(2, 'Teclado Mecânico', 350.00)">Adicionar Teclado Mecânico (R$ 350,00)</button>
+    <button data-testid="add-item-mouse" onclick="addToCart(1, 'Mouse Gamer', 150.00)">Adicionar Mouse Gamer (R$ 150,00)</button>
+    <button data-testid="add-item-keyboard" onclick="addToCart(2, 'Teclado MecÃ¢nico', 350.00)">Adicionar Teclado MecÃ¢nico (R$ 350,00)</button>
 
     <h2>Carrinho</h2>
-    <button onclick="fetchCart()">Atualizar Carrinho</button>
-    <div id="cart-details">
+    <button data-testid="refresh-cart" onclick="fetchCart()">Atualizar Carrinho</button>
+    <div id="cart-details" data-testid="cart-details">
         <p>Clique em "Atualizar Carrinho" para ver os detalhes.</p>
     </div>
 
     <h2>Checkout</h2>
-    <button onclick="performCheckout()">Finalizar Compra</button>
-    <div id="checkout-status">
-        <p>Aguardando finalização da compra...</p>
+    <button data-testid="finalize-purchase" onclick="performCheckout()">Finalizar Compra</button>
+    <div id="checkout-status" data-testid="checkout-status">
+        <p>Aguardando finalizaÃ§Ã£o da compra...</p>
     </div>
 
     <script>
-        const API_BASE_URL = 'http://127.0.0.1:8000';
+        const API_BASE_URL = 'http://localhost:8000';
 
-        // Função para adicionar item ao carrinho
+        // FunÃ§Ã£o para adicionar item ao carrinho
         async function addToCart(productId, productName, productPrice) {
             const item = {
                 product: {
@@ -54,14 +54,14 @@
                 });
                 if (!response.ok) throw new Error('Falha ao adicionar item.');
                 alert(`'${productName}' adicionado ao carrinho!`);
-                fetchCart(); // Atualiza a visualização do carrinho
+                fetchCart(); // Atualiza a visualizaÃ§Ã£o do carrinho
             } catch (error) {
                 console.error('Erro ao adicionar item:', error);
                 alert(error.message);
             }
         }
 
-        // Função para buscar e exibir os detalhes do carrinho
+        // FunÃ§Ã£o para buscar e exibir os detalhes do carrinho
         async function fetchCart() {
             const cartDetailsDiv = document.getElementById('cart-details');
             try {
@@ -75,12 +75,12 @@
             }
         }
 
-        // Função para finalizar a compra
+        // FunÃ§Ã£o para finalizar a compra
         async function performCheckout() {
             const checkoutStatusDiv = document.getElementById('checkout-status');
             const userData = {
-                id: 1, // ID do usuário mockado
-                is_vip: true // Simula um usuário VIP para testar o desconto
+                id: 1, // ID do usuÃ¡rio mockado
+                is_vip: true // Simula um usuÃ¡rio VIP para testar o desconto
             };
 
             try {
@@ -100,9 +100,10 @@
             }
         }
 
-        // Carrega o carrinho ao iniciar a página
+        // Carrega o carrinho ao iniciar a pÃ¡gina
         document.addEventListener('DOMContentLoaded', fetchCart);
     </script>
 
 </body>
 </html>
+
